@@ -1,25 +1,29 @@
-# ⚡ Energiya Monitoring Tizimi
+# Mashinali o‘qitish asosida Energiya Monitoring Tizimi
 
-**Energiya Monitoring Tizimi** — energetik tizimlarning asosiy parametrlarini monitoring qilish, tahlil qilish va mashinali o‘qitish (Machine Learning) yordamida kelajakdagi qiymatlarni prognozlash uchun ishlab chiqilgan Django web-ilova.
+## Umumiy ma’lumot
 
-## 🇺🇿 Loyiha haqida
+Ushbu repository turli xil energetik tizimlarning asosiy parametrlarini **monitoring qilish, tahlil qilish va mashinali o‘qitish (Machine Learning) yordamida prognozlash** uchun ishlab chiqilgan Django web-ilovaning to‘liq dasturiy amalga oshirilishini o‘z ichiga oladi.
 
-Ushbu tizim turli xil elektr energiyasi manbalari va iste’mol yuklamalarining holatini kuzatish hamda ularning parametrlarini tahlil qilish imkonini beradi.
+Loyiha energetik tizimlarni monitoring qilish imkoniyatlarini mashinali o‘qitish modellari bilan birlashtiradi. Tizim energiya manbalari, energiya saqlash qurilmalari, markazlashgan elektr ta’minoti, dizel generatori va elektr yuklanmasining asosiy parametrlarini kuzatish, tahlil qilish hamda kelajakdagi qiymatlarini prognozlash imkonini beradi.
 
-Tizim quyidagi energiya obyektlarini monitoring qiladi:
+Tizimda oltita asosiy energetik tizim amalga oshirilgan:
 
-* ☀️ Quyosh elektr ta’minoti
-* 🌬️ Shamol elektr ta’minoti
-* 🔋 Akkumulyator batareyasi
-* ⚡ Markazlashgan elektr ta’minoti
-* ⛽ Dizel generatori
-* 🏭 Elektr yuklanmasi
+* **Quyosh elektr ta’minoti** (`QETM`)
+* **Shamol elektr ta’minoti** (`SHETM`)
+* **Akkumulyator batareyasi** (`AB`)
+* **Markazlashgan elektr ta’minoti** (`METM`)
+* **Dizel generatori** (`DG`)
+* **Elektr yuklanmasi** (`Yuklanma`)
 
-Har bir tizim uchun tegishli sensorlardan olinadigan parametrlar monitoring qilinadi va mashinali o‘qitish modellari yordamida prognozlar shakllantiriladi.
+Mashinali o‘qitish modellari yordamida **1 soat, 1 kun va 5 kun** uchun prognozlar shakllantiriladi.
 
-## 🔬 Monitoring qilinadigan parametrlar
+---
+
+## Tizim komponentlari
 
 ### ☀️ Quyosh elektr ta’minoti
+
+Quyosh elektr ta’minoti monitoring moduli quyidagi parametrlarni o‘z ichiga oladi:
 
 * Tok
 * Kuchlanish
@@ -31,6 +35,8 @@ Har bir tizim uchun tegishli sensorlardan olinadigan parametrlar monitoring qili
 
 ### 🌬️ Shamol elektr ta’minoti
 
+Shamol elektr ta’minoti monitoring moduli quyidagi parametrlarni o‘z ichiga oladi:
+
 * Tok
 * Kuchlanish
 * Shamol tezligi
@@ -40,6 +46,8 @@ Har bir tizim uchun tegishli sensorlardan olinadigan parametrlar monitoring qili
 
 ### 🔋 Akkumulyator batareyasi
 
+Akkumulyator batareyasi monitoring moduli quyidagi parametrlarni o‘z ichiga oladi:
+
 * Tok
 * Kuchlanish
 * Quvvat
@@ -47,6 +55,8 @@ Har bir tizim uchun tegishli sensorlardan olinadigan parametrlar monitoring qili
 * Tizim holati
 
 ### ⚡ Markazlashgan elektr ta’minoti
+
+Markazlashgan elektr ta’minoti monitoring moduli quyidagi parametrlarni o‘z ichiga oladi:
 
 * Tok
 * Kuchlanish
@@ -56,13 +66,17 @@ Har bir tizim uchun tegishli sensorlardan olinadigan parametrlar monitoring qili
 
 ### ⛽ Dizel generatori
 
+Dizel generatori monitoring moduli quyidagi parametrlarni o‘z ichiga oladi:
+
 * Tok
 * Kuchlanish
 * Yoqilg‘i miqdori
 * Quvvat
 * Tizim holati
 
-### 🏭 Yuklanma
+### 🏭 Elektr yuklanmasi
+
+Elektr yuklanmasi monitoring moduli quyidagi parametrlarni o‘z ichiga oladi:
 
 * Tok
 * Kuchlanish
@@ -70,51 +84,50 @@ Har bir tizim uchun tegishli sensorlardan olinadigan parametrlar monitoring qili
 * Reaktiv quvvat
 * Tizim holati
 
-## 🤖 Machine Learning
+---
 
-Tizimda energiya parametrlarini prognozlash uchun ikkita asosiy mashinali o‘qitish yondashuvi qo‘llaniladi:
+## Mashinali o‘qitish
+
+Loyihada energetik tizim parametrlarini prognozlash uchun mashinali o‘qitish modellari qo‘llaniladi.
+
+Tizimda ikkita asosiy mashinali o‘qitish yondashuvi ishlatiladi:
 
 * **ADAM**
 * **XGBoost**
 
-Prognozlash quyidagi vaqt oralig‘lari uchun amalga oshiriladi:
+O‘qitilgan modellar `ml_models/` katalogida saqlanadi va Django web-ilovasi tomonidan prognozlarni shakllantirish uchun foydalaniladi.
 
-| Prognoz | Muddat |
-| ------- | ------ |
-| 1 soat  | 1h     |
-| 1 kun   | 1 day  |
-| 5 kun   | 5 days |
+### Prognozlash muddatlari
 
-## 📊 Baholash ko‘rsatkichlari
+| Prognoz | Vaqt oralig‘i |
+| ------- | ------------- |
+| 1 soat  | `1h`          |
+| 1 kun   | `1day`        |
+| 5 kun   | `5day`        |
 
-Modellarning ishlash samaradorligini baholash uchun quyidagi metrikalar qo‘llaniladi:
+Prognozlash tizimi quyidagi natijalarni taqdim etadi:
 
-* **Accuracy** — model aniqligi
-* **MAE (Mean Absolute Error)** — o‘rtacha absolyut xatolik
-* **RMSE (Root Mean Square Error)** — o‘rtacha kvadratik ildiz xatolik
+* Haqiqiy qiymatlar
+* Prognoz qilingan qiymatlar
+* Aniqlik
+* MAE
+* RMSE
 
-## 🛠️ Texnologiyalar
+---
 
-* **Python**
-* **Django**
-* **Machine Learning**
-* **XGBoost**
-* **ADAM**
-* **SQLite**
-* **HTML / CSS / JavaScript**
+## Repository strukturasi
 
-## 📁 Loyiha strukturasi
-
-```text
-Energiya_monitoringi/
-│
+```text id="5zj8fp"
+.
 ├── config/
+│   ├── __init__.py
 │   ├── settings.py
 │   ├── urls.py
-│   ├── wsgi.py
-│   └── asgi.py
+│   ├── asgi.py
+│   └── wsgi.py
 │
 ├── core/
+│   ├── __init__.py
 │   ├── models.py
 │   ├── views.py
 │   ├── urls.py
@@ -122,165 +135,313 @@ Energiya_monitoringi/
 │
 ├── ml_models/
 │   ├── adam/
+│   │   └── ...
+│   │
 │   └── xgboost/
+│       └── ...
 │
 ├── static/
+│   └── ...
+│
 ├── templates/
+│   └── ...
+│
 ├── manage.py
 ├── requirements.txt
+├── .gitignore
 └── README.md
 ```
 
-## 🚀 O‘rnatish
+---
 
-### 1. Repository'ni klon qilish
+## O‘rnatish
 
-```bash
-git clone git@github.com:aaotemirov/Energiya_monitoringi.git
+Repository'ni klon qilish:
+
+```bash id="m6lqrx"
+git clone https://github.com/aaotemirov/Energiya_monitoringi.git
 cd Energiya_monitoringi
 ```
 
-### 2. Virtual environment yaratish
+Virtual muhit yaratish:
 
-Windows:
-
-```powershell
+```powershell id="9r2z0m"
 python -m venv venv
 ```
 
-Virtual environment'ni faollashtirish:
+Virtual muhitni faollashtirish:
 
-```powershell
+```powershell id="n9k7wx"
 venv\Scripts\activate
 ```
 
-### 3. Kerakli kutubxonalarni o‘rnatish
+Kerakli kutubxonalarni o‘rnatish:
 
-```powershell
+```powershell id="c5d8kl"
 pip install -r requirements.txt
 ```
-
-### 4. Django migratsiyalarini bajarish
-
-```powershell
-python manage.py migrate
-```
-
-### 5. Serverni ishga tushirish
-
-```powershell
-python manage.py runserver
-```
-
-Keyin brauzerda:
-
-```text
-http://127.0.0.1:8000/
-```
-
-manzilini oching.
 
 ---
 
-# 🇬🇧 Energy Monitoring System
+## Django konfiguratsiyasi
 
-**Energy Monitoring System** is a Django-based web application developed for monitoring, analyzing, and forecasting key parameters of energy systems using Machine Learning techniques.
+Ma’lumotlar bazasi migratsiyalarini bajarish:
 
-## Overview
-
-The system provides monitoring and analysis capabilities for:
-
-* ☀️ Solar Power Supply
-* 🌬️ Wind Power Supply
-* 🔋 Battery Storage
-* ⚡ Centralized Power Supply
-* ⛽ Diesel Generator
-* 🏭 Electrical Load
-
-The application collects and processes system parameters and uses Machine Learning models to generate forecasts.
-
-## Machine Learning Models
-
-The system uses:
-
-* **ADAM**
-* **XGBoost**
-
-Forecast horizons:
-
-* **1 hour**
-* **1 day**
-* **5 days**
-
-## Evaluation Metrics
-
-Model performance is evaluated using:
-
-* Accuracy
-* MAE (Mean Absolute Error)
-* RMSE (Root Mean Square Error)
-
-## Technology Stack
-
-* Python
-* Django
-* Machine Learning
-* XGBoost
-* ADAM
-* SQLite
-* HTML / CSS / JavaScript
-
-## Installation
-
-```bash
-git clone git@github.com:aaotemirov/Energiya_monitoringi.git
-cd Energiya_monitoringi
-```
-
-Create a virtual environment:
-
-```bash
-python -m venv venv
-```
-
-Activate it on Windows:
-
-```powershell
-venv\Scripts\activate
-```
-
-Install dependencies:
-
-```powershell
-pip install -r requirements.txt
-```
-
-Run migrations:
-
-```powershell
+```powershell id="1n4t0p"
 python manage.py migrate
 ```
 
-Start the development server:
+Administrator foydalanuvchisini yaratish:
 
-```powershell
+```powershell id="7r3k5a"
+python manage.py createsuperuser
+```
+
+Django serverini ishga tushirish:
+
+```powershell id="q8z2lm"
 python manage.py runserver
 ```
 
-Open:
+Ilovaga quyidagi manzil orqali kirish mumkin:
 
-```text
+```text id="2h9v4x"
 http://127.0.0.1:8000/
 ```
 
-## 👤 Author
+---
+
+## Monitoring
+
+Web-ilova turli energetik tizimlarning holatini monitoring qilish va ularning asosiy parametrlarini ko‘rish imkonini beradi.
+
+Monitoring tizimi quyidagi tuzilishga ega:
+
+```text id="7a3p9x"
+Energiya monitoring tizimi
+│
+├── Quyosh elektr ta’minoti
+│   ├── Tok
+│   ├── Kuchlanish
+│   ├── Radiatsiya
+│   ├── Chang
+│   ├── Harorat
+│   ├── Quvvat
+│   └── Holat
+│
+├── Shamol elektr ta’minoti
+│   ├── Tok
+│   ├── Kuchlanish
+│   ├── Shamol tezligi
+│   ├── Shamol yo‘nalishi
+│   ├── Quvvat
+│   └── Holat
+│
+├── Akkumulyator batareyasi
+│   ├── Tok
+│   ├── Kuchlanish
+│   ├── Quvvat
+│   ├── Zaryad miqdori
+│   └── Holat
+│
+├── Markazlashgan elektr ta’minoti
+│   ├── Tok
+│   ├── Kuchlanish
+│   ├── Chastota
+│   ├── Quvvat
+│   └── Holat
+│
+├── Dizel generatori
+│   ├── Tok
+│   ├── Kuchlanish
+│   ├── Yoqilg‘i miqdori
+│   ├── Quvvat
+│   └── Holat
+│
+└── Elektr yuklanmasi
+    ├── Tok
+    ├── Kuchlanish
+    ├── Aktiv quvvat
+    ├── Reaktiv quvvat
+    └── Holat
+```
+
+---
+
+## Prognozlash
+
+Prognozlash funksiyalari `core/ml_utils.py` faylida amalga oshirilgan.
+
+Tizim tanlangan energetik tizim va prognozlash muddatiga mos mashinali o‘qitish modelini aniqlaydi.
+
+Qo‘llab-quvvatlanadigan tizimlar:
+
+```text id="4w2z6n"
+Quyosh        → QETM
+Shamol        → SHETM
+Akkumulyator  → AB
+Markazlashgan → METM
+Dizel         → DG
+Yuklanma      → Yuklanma
+```
+
+Har bir energetik tizim uchun mos o‘qitilgan model yuklanadi va prognoz natijasi shakllantiriladi.
+
+---
+
+## Model natijalarini baholash
+
+Mashinali o‘qitish modellarining ishlash samaradorligini baholash uchun bir nechta ko‘rsatkichlardan foydalaniladi.
+
+### Aniqlik (Accuracy)
+
+Modelning prognoz qilishdagi umumiy aniqligini ifodalaydi.
+
+### MAE
+
+**MAE (Mean Absolute Error)** — haqiqiy va prognoz qilingan qiymatlar orasidagi absolyut xatoliklarning o‘rtacha qiymati.
+
+### RMSE
+
+**RMSE (Root Mean Square Error)** — prognoz xatoliklarini kvadratik shaklda baholovchi ko‘rsatkich bo‘lib, katta xatolarga ko‘proq og‘irlik beradi.
+
+---
+
+## Asosiy imkoniyatlar
+
+* Energetik tizimlarni web orqali monitoring qilish
+* Bir nechta energetik tizimlarni birgalikda kuzatish
+* Energiya parametrlarini tahlil qilish
+* Haqiqiy qiymatlarni ko‘rsatish
+* Prognoz qilingan qiymatlarni ko‘rsatish
+* Mashinali o‘qitish asosida prognozlash
+* ADAM modeli asosida prognozlash
+* XGBoost modeli asosida prognozlash
+* 1 soatlik prognoz
+* 1 kunlik prognoz
+* 5 kunlik prognoz
+* Model aniqligini baholash
+* MAE hisoblash
+* RMSE hisoblash
+* Django autentifikatsiyasi
+* Himoyalangan web-sahifalar
+* Modulli mashinali o‘qitish tizimi
+* Turli energetik tizimlar uchun alohida o‘qitilgan modellar
+
+---
+
+## Texnologiyalar
+
+**Dasturlash tili**
+
+* Python
+
+**Web-framework**
+
+* Django
+
+**Mashinali o‘qitish**
+
+* XGBoost
+* ADAM
+* Scikit-learn
+
+**Ma’lumotlar bazasi**
+
+* SQLite
+
+**Frontend**
+
+* HTML
+* CSS
+* JavaScript
+
+**Model formati**
+
+* Pickle (`.pkl`)
+
+---
+
+## Tizimning ishlash jarayoni
+
+Tizimning umumiy ishlash jarayoni:
+
+```text id="9q1w7s"
+Energetik tizim
+       │
+       ▼
+Sensor parametrlari
+       │
+       ▼
+Ma’lumotlarni qayta ishlash
+       │
+       ▼
+Mashinali o‘qitish modeli
+       │
+       ├───────────────┐
+       ▼               ▼
+     ADAM           XGBoost
+       │               │
+       └───────┬───────┘
+               ▼
+           Prognoz
+               │
+               ▼
+       Modelni baholash
+        │      │      │
+        ▼      ▼      ▼
+     Accuracy MAE    RMSE
+               │
+               ▼
+        Django web-ilovasi
+               │
+               ▼
+      Monitoring va tahlil
+```
+
+---
+
+## Loyiha holati
+
+Loyiha ishlab chiqish va takomillashtirish bosqichida.
+
+Kelgusida quyidagi imkoniyatlarni qo‘shish rejalashtirilishi mumkin:
+
+* Qo‘shimcha energetik parametrlarni monitoring qilish
+* Yangi prognozlash modellarini qo‘shish
+* Grafik va vizualizatsiya imkoniyatlarini kengaytirish
+* Real vaqt rejimida sensor ma’lumotlarini qabul qilish
+* Modellarni baholashning qo‘shimcha usullarini joriy qilish
+* Qo‘shimcha prognozlash muddatlarini qo‘shish
+* Energiya boshqaruv tizimi funksiyalarini kengaytirish
+
+---
+
+## Muallif
 
 **Azizbek Temirov**
 
-GitHub: `aaotemirov`
+GitHub: **aaotemirov**
 
 ---
 
-## 📌 Project Status
+## Iqtibos
 
-The project is under active development. New monitoring, analysis, visualization, and forecasting capabilities may be added in future versions.
+Agar ushbu loyiha ilmiy tadqiqot yoki akademik ishda foydalanilsa, repository'ga quyidagicha iqtibos keltirish mumkin:
+
+```bibtex id="8p2x6m"
+@misc{temirov_energy_monitoring,
+  author       = {Azizbek Temirov},
+  title        = {Mashinali o‘qitish asosida Energiya Monitoring Tizimi},
+  year         = {2026},
+  howpublished = {\url{https://github.com/aaotemirov/Energiya_monitoringi}}
+}
+```
+
+---
+
+## Litsenziya
+
+Ushbu loyiha hozirda tadqiqot va ishlab chiqish maqsadlarida foydalanilmoqda.
+
+Litsenziyalash bo‘yicha batafsil ma’lumot repository'dagi tegishli fayllarda keltiriladi.
