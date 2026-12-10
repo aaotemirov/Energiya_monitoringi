@@ -1,427 +1,390 @@
-# Energiya Monitoring Tizimi
+from pathlib import Path
 
-**Energiya tizimlarini monitoring qilish, holatini baholash va mashinali o‘qitish asosida prognozlash uchun dasturiy platforma.**
+content = r'''# Energy Monitoring System
+
+**A software platform for monitoring, condition assessment, and machine-learning-based forecasting of energy systems.**
 
 [![Python](https://img.shields.io/badge/Python-3.x-blue.svg)](https://www.python.org/)
 [![Django](https://img.shields.io/badge/Django-Web%20Framework-green.svg)](https://www.djangoproject.com/)
-[![Machine Learning](https://img.shields.io/badge/Machine%20Learning-ADAM%20%7C%20XGBoost-orange.svg)](#)
-[![License](https://img.shields.io/badge/License-MIT-lightgrey.svg)](#license)
+[![Machine Learning](https://img.shields.io/badge/Machine%20Learning-ADAM%20%7C%20XGBoost-orange.svg)](#machine-learning)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25035063.svg)](https://doi.org/10.5281/zenodo.25035063)
 
 ---
 
-## 1. Loyiha haqida
+## 1. Project Overview
 
-**Energiya Monitoring Tizimi** — elektr energetika tizimlarining asosiy parametrlarini kuzatish, qayta ishlash, tahlil qilish va kelajakdagi qiymatlarini mashinali o‘qitish algoritmlari yordamida prognozlashga mo‘ljallangan dasturiy platforma.
+The **Energy Monitoring System** is a software platform designed to monitor, process, and analyze the main parameters of electrical power systems and to forecast their future values using machine-learning techniques.
 
-Tizim Python va Django texnologiyalari asosida ishlab chiqilgan bo‘lib, foydalanuvchi uchun web-interfeys orqali energetik obyektlarning holatini ko‘rish va monitoring qilish imkonini beradi.
+The system is developed using Python and the Django framework. Its web-based interface enables users to view and monitor the operating conditions of energy-system components.
 
-Loyihada quyidagi asosiy energetik tizimlar modellashtiriladi:
+The project models the following energy-system components:
 
-* Quyosh elektr ta’minoti tizimi — **QETM**
-* Shamol elektr ta’minoti tizimi — **SHETM**
-* Akkumulyator batareyasi — **AB**
-* Markazlashgan elektr ta’minoti — **METM**
-* Dizel generatori — **DG**
-* Elektr yuklanmasi — **Yuklanma**
+- Solar photovoltaic power supply system (PV);
+- Wind energy conversion system (WECS);
+- Battery storage system (BSS);
+- Main utility grid (MUG);
+- Diesel generator (DG);
+- Electrical load.
 
----
+## 2. Project Aim and Objectives
 
-## 2. Loyihaning asosiy maqsadi
+The main aim of the project is to develop an integrated software environment for monitoring parameters obtained from electrical energy systems and forecasting their future operating conditions based on the available monitoring information.
 
-Loyihaning asosiy maqsadi elektr energetika tizimlaridan olinadigan parametrlarni yagona dasturiy muhitda monitoring qilish va ushbu ma’lumotlar asosida tizimning kelajakdagi holatini prognozlash imkonini beruvchi platformani yaratishdan iborat.
+The main objectives are to:
 
-Asosiy vazifalar:
+1. Process data obtained from energy-system components;
+2. Monitor the principal electrical parameters;
+3. Assess the current operating condition of energy systems;
+4. Apply machine-learning techniques to energy-related data;
+5. Forecast parameter values over different time horizons;
+6. Compare forecast values with corresponding actual values;
+7. Evaluate forecasting performance; and
+8. Present monitoring and forecasting results through a web-based interface.
 
-1. Energetik tizimlardan olinadigan ma’lumotlarni qayta ishlash;
-2. Asosiy elektr parametrlarini monitoring qilish;
-3. Energetik tizimlarning joriy holatini baholash;
-4. Mashinali o‘qitish modellaridan foydalanish;
-5. Kelajak qiymatlarini prognozlash;
-6. Prognoz natijalarini real qiymatlar bilan taqqoslash;
-7. Model aniqligini baholash;
-8. Monitoring natijalarini web-interfeys orqali taqdim etish.
+## 3. System Architecture
 
----
-
-## 3. Tizim arxitekturasi
-
-Loyiha quyidagi umumiy ishlash ketma-ketligi asosida tashkil etilgan:
+The overall workflow of the platform consists of the following stages:
 
 ```text
-Energetik tizimlar
-       │
-       ▼
-Ma'lumotlarni yig‘ish
-       │
-       ▼
-Ma'lumotlarni qayta ishlash
-       │
-       ▼
-Machine Learning modellari
-       │
-       ├── 1 soatlik prognoz
-       ├── 1 kunlik prognoz
-       └── 5 kunlik prognoz
-       │
-       ▼
-Natijalarni baholash
-       │
-       ▼
-Django Web Application
-       │
-       ▼
-Foydalanuvchi interfeysi
+Energy systems
+      |
+      v
+Data acquisition
+      |
+      v
+Data preprocessing
+      |
+      v
+Machine-learning models
+      |
+      +---- 1-hour-ahead forecast
+      +---- 1-day-ahead forecast
+      +---- 5-day-ahead forecast
+      |
+      v
+Performance evaluation
+      |
+      v
+Django web application
+      |
+      v
+User interface
 ```
 
----
+## 4. Monitored Energy-System Components
 
-## 4. Monitoring qilinadigan tizimlar
+### 4.1. Solar Photovoltaic System (PV)
 
-### 4.1. Quyosh elektr ta’minoti tizimi — QETM
+The following parameters are monitored for the solar photovoltaic system:
 
-Quyosh elektr ta’minoti tizimi uchun quyidagi parametrlar monitoring qilinadi:
+- Current;
+- Voltage;
+- Solar irradiance;
+- Dust level;
+- Temperature;
+- Power; and
+- System operating status.
 
-* Tok;
-* Kuchlanish;
-* Quyosh radiatsiyasi;
-* Chang miqdori;
-* Harorat;
-* Quvvat;
-* Tizim holati.
+### 4.2. Wind Energy Conversion System (WECS)
 
-### 4.2. Shamol elektr ta’minoti tizimi — SHETM
+The monitored parameters include:
 
-Monitoring qilinadigan parametrlar:
+- Current;
+- Voltage;
+- Wind speed;
+- Wind direction;
+- Power; and
+- System operating status.
 
-* Tok;
-* Kuchlanish;
-* Shamol tezligi;
-* Shamol yo‘nalishi;
-* Quvvat;
-* Tizim holati.
+### 4.3. Battery Storage System (BSS)
 
-### 4.3. Akkumulyator batareyasi — AB
+The monitored parameters include:
 
-Monitoring qilinadigan parametrlar:
+- Current;
+- Voltage;
+- Power;
+- State of charge (SoC); and
+- Battery operating status.
 
-* Tok;
-* Kuchlanish;
-* Quvvat;
-* Zaryad miqdori;
-* Batareya holati.
+### 4.4. Main Utility Grid (MUG)
 
-### 4.4. Markazlashgan elektr ta’minoti — METM
+The monitored parameters include:
 
-Monitoring qilinadigan parametrlar:
+- Current;
+- Voltage;
+- Frequency;
+- Power; and
+- Grid operating status.
 
-* Tok;
-* Kuchlanish;
-* Chastota;
-* Quvvat;
-* Tizim holati.
+### 4.5. Diesel Generator (DG)
 
-### 4.5. Dizel generatori — DG
+The monitored parameters include:
 
-Monitoring qilinadigan parametrlar:
+- Current;
+- Voltage;
+- Fuel level;
+- Power; and
+- Generator operating status.
 
-* Tok;
-* Kuchlanish;
-* Yoqilg‘i miqdori;
-* Quvvat;
-* Generator holati.
+### 4.6. Electrical Load
 
-### 4.6. Elektr yuklanmasi
+The following load parameters are monitored:
 
-Yuklanma tizimi uchun:
+- Current;
+- Voltage;
+- Active power;
+- Reactive power; and
+- Load operating status.
 
-* Tok;
-* Kuchlanish;
-* Aktiv quvvat;
-* Reaktiv quvvat;
-* Yuklanma holati.
+## 5. Machine Learning and Forecasting
 
----
+Machine-learning techniques are used to forecast energy-system parameters.
 
-## 5. Machine Learning
+The principal machine-learning components identified in the project are:
 
-Loyihada energetik parametrlarni prognozlash uchun mashinali o‘qitish modellari qo‘llanilgan.
+- **ADAM**;
+- **XGBoost**.
 
-Asosiy modellar:
+Forecasts are generated for three time horizons:
 
-* **ADAM**
-* **XGBoost**
+| Forecast horizon | Purpose |
+|---|---|
+| 1 hour | Short-term forecasting |
+| 1 day | Day-ahead forecasting |
+| 5 days | Multi-day forecasting |
 
-Prognozlash uchta vaqt oralig‘ida amalga oshiriladi:
+The forecasting results are compared with actual values to assess model performance.
 
-| Prognoz oralig‘i | Maqsad                   |
-| ---------------- | ------------------------ |
-| 1 soat           | Qisqa muddatli prognoz   |
-| 1 kun            | O‘rta muddatli prognoz   |
-| 5 kun            | Uzoqroq muddatli prognoz |
+## 6. Model Performance Evaluation
 
-Model natijalari real qiymatlar bilan taqqoslanib, prognoz sifati baholanadi.
-
----
-
-## 6. Modelni baholash
-
-Loyihada prognozlash sifatini baholash uchun quyidagi ko‘rsatkichlardan foydalaniladi:
+The project documentation identifies the following measures for evaluating forecasting performance.
 
 ### Accuracy
 
-Model tomonidan berilgan prognozning aniqlik darajasini ifodalash uchun foydalaniladi.
+Accuracy is listed as an indicator of the predictive performance of the implemented approach. Its precise definition should be specified in the research manuscript if it is used for a regression-forecasting task.
 
-### MAE — Mean Absolute Error
+### Mean Absolute Error (MAE)
 
-O‘rtacha absolyut xatolik:
-
-```text
-MAE = (1/n) Σ |yᵢ − ŷᵢ|
-```
-
-### RMSE — Root Mean Square Error
-
-O‘rtacha kvadratik xatolikning ildizi:
+MAE measures the average absolute difference between actual and predicted values:
 
 ```text
-RMSE = √[(1/n) Σ(yᵢ − ŷᵢ)²]
+MAE = (1/n) * sum(|y_i - y_hat_i|)
 ```
 
-Bu ko‘rsatkichlar yordamida turli modellar va prognoz vaqt oralig‘ining samaradorligini taqqoslash mumkin.
+### Root Mean Square Error (RMSE)
 
----
+RMSE measures the square root of the average squared prediction error:
 
-## 7. Dasturiy ta’minot
+```text
+RMSE = sqrt((1/n) * sum((y_i - y_hat_i)^2))
+```
 
-Loyiha quyidagi texnologiyalar asosida ishlab chiqilgan:
+These measures can be used to compare forecasting performance across models and forecast horizons.
 
-| Texnologiya      | Vazifasi                              |
-| ---------------- | ------------------------------------- |
-| Python           | Asosiy dasturlash tili                |
-| Django           | Web-ilova va server qismi             |
-| Machine Learning | Prognozlash va tahlil                 |
-| ADAM             | ML modeli                             |
-| XGBoost          | ML modeli                             |
-| SQLite           | Ma’lumotlar bazasi                    |
-| HTML/CSS         | Foydalanuvchi interfeysi              |
-| Pickle           | Tayyor ML modellarini saqlash/yuklash |
+## 7. Software and Technologies
 
----
+The platform is documented as using the following technologies:
 
-## 8. Repository tuzilishi
+| Technology | Purpose |
+|---|---|
+| Python | Main programming language |
+| Django | Web application and server-side framework |
+| Machine learning | Forecasting and analytical processing |
+| ADAM | Machine-learning component, as identified in the project |
+| XGBoost | Machine-learning model |
+| SQLite | Database management |
+| HTML/CSS | User-interface development |
+| Pickle | Serialization and loading of trained model objects |
+
+## 8. Repository Structure
+
+The documented repository structure is as follows:
 
 ```text
 Energiya_monitoringi/
-│
-├── config/
-│   ├── settings.py
-│   ├── urls.py
-│   ├── asgi.py
-│   └── wsgi.py
-│
-├── core/
-│   ├── views.py
-│   ├── ml_utils.py
-│   ├── models.py
-│   └── ...
-│
-├── ml_models/
-│   ├── 1h/
-│   ├── 1day/
-│   └── 5day/
-│
-├── static/
-│
-├── templates/
-│
-├── manage.py
-├── requirements.txt
-├── .gitignore
-└── README.md
+|
++-- config/
+|   +-- settings.py
+|   +-- urls.py
+|   +-- asgi.py
+|   +-- wsgi.py
+|
++-- core/
+|   +-- views.py
+|   +-- ml_utils.py
+|   +-- models.py
+|   +-- ...
+|
++-- ml_models/
+|   +-- 1h/
+|   +-- 1day/
+|   +-- 5day/
+|
++-- static/
+|
++-- templates/
+|
++-- manage.py
++-- requirements.txt
++-- .gitignore
++-- README.md
 ```
 
-> `venv/`, `db.sqlite3`, `.env` va boshqa lokal/konfidensial fayllar repositoryga kiritilmasligi kerak.
+Local or confidential files, such as `venv/`, `db.sqlite3`, and `.env`, should not be committed to the public repository.
 
----
+## 9. Installation and Execution
 
-## 9. O‘rnatish
-
-Repositoryni yuklab olish:
+Clone the repository:
 
 ```bash
 git clone https://github.com/aaotemirov/Energiya_monitoringi.git
 cd Energiya_monitoringi
 ```
 
-Virtual muhit yaratish:
+Create a virtual environment:
 
 ```bash
 python -m venv venv
 ```
 
-Windows:
+Activate the virtual environment on Windows:
 
 ```powershell
 venv\Scripts\activate
 ```
 
-Kerakli kutubxonalarni o‘rnatish:
+Install the required dependencies:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-Ma’lumotlar bazasini sozlash:
+Apply database migrations:
 
 ```bash
 python manage.py migrate
 ```
 
-Serverni ishga tushirish:
+Start the development server:
 
 ```bash
 python manage.py runserver
 ```
 
-Web-ilova odatda quyidagi manzilda ishga tushadi:
+The web application is normally available at:
 
 ```text
 http://127.0.0.1:8000/
 ```
 
----
+## 10. Machine-Learning Model Files
 
-## 10. ML modellari
+Model files are stored in the `ml_models/` directory.
 
-Model fayllari `ml_models/` katalogida saqlanadi.
+They are intended to forecast selected parameters of the energy-system components over the corresponding time horizons.
 
-Ularning vazifasi energetik tizimlarning tegishli parametrlarini turli vaqt oralig‘ida prognozlashdan iborat.
-
-Dastur modelni yuklash va natijalarni qaytarish jarayonida:
+The documented prediction workflow is:
 
 ```text
-Real qiymat
-      │
-      ▼
-ML Model
-      │
-      ▼
-Prognoz qiymat
-      │
-      ├── Accuracy
-      ├── MAE
-      └── RMSE
+Actual value
+     |
+     v
+Machine-learning model
+     |
+     v
+Forecast value
+     |
+     +---- Accuracy (as implemented)
+     +---- MAE
+     +---- RMSE
 ```
 
-ketma-ketligidan foydalanadi.
+## 11. Energy-System Components and Monitored Parameters
 
----
+| Component | Main monitored parameters |
+|---|---|
+| PV | Current, voltage, irradiance, dust level, temperature, power, operating status |
+| WECS | Current, voltage, wind speed, wind direction, power, operating status |
+| BSS | Current, voltage, power, state of charge, operating status |
+| MUG | Current, voltage, frequency, power, operating status |
+| DG | Current, voltage, fuel level, power, operating status |
+| Electrical load | Current, voltage, active power, reactive power, operating status |
 
-## 11. Energetik tizimlar va parametrlar
+## 12. Potential Use in Scientific Research
 
-| Tizim    | Asosiy parametrlar                                         |
-| -------- | ---------------------------------------------------------- |
-| QETM     | Tok, kuchlanish, radiatsiya, chang, harorat, quvvat, holat |
-| SHETM    | Tok, kuchlanish, shamol tezligi, yo‘nalishi, quvvat, holat |
-| AB       | Tok, kuchlanish, quvvat, zaryad miqdori, holat             |
-| METM     | Tok, kuchlanish, chastota, quvvat, holat                   |
-| DG       | Tok, kuchlanish, yoqilg‘i, quvvat, holat                   |
-| Yuklanma | Tok, kuchlanish, quvvat, reaktiv quvvat, holat             |
+The repository may be relevant to research in the following areas:
 
----
+- Monitoring of electrical energy systems;
+- Monitoring of renewable energy sources;
+- Electrical-load forecasting;
+- Machine-learning-based forecasting of energy parameters;
+- XGBoost-based energy forecasting;
+- Short-term and multi-day energy forecasting;
+- Condition assessment of power-supply systems; and
+- Digital platforms for energy monitoring.
 
-## 12. Ilmiy tadqiqotlarda foydalanish
+The actual scope of use in a scientific study should be limited to the functions and experiments that have been implemented and verified.
 
-Ushbu repository ilmiy maqolalarda quyidagi yo‘nalishlarda manba sifatida keltirilishi mumkin:
+## 13. Software Citation
 
-* energetika tizimlarini monitoring qilish;
-* qayta tiklanuvchi energiya manbalarini monitoring qilish;
-* elektr yuklanmasini prognozlash;
-* energetik parametrlarni mashinali o‘qitish yordamida bashoratlash;
-* XGBoost asosida energetik prognozlash;
-* qisqa va o‘rta muddatli energetik prognozlash;
-* elektr ta’minoti tizimlarining holatini baholash;
-* energetik monitoringning raqamli platformalari.
+If the software is used in a scientific article, dissertation, conference paper, or other research output, it should be cited.
 
----
+### GitHub repository
 
-# 13. Citation
+**Temirov, A. (2026). _Energiya Monitoring Tizimi_ [Computer software]. GitHub.**
 
-Agar ushbu repository yoki undagi dasturiy yechimlar ilmiy maqola, dissertatsiya, konferensiya materiali yoki boshqa ilmiy ishda foydalanilsa, quyidagi shaklda havola berish tavsiya etiladi.
-
-### GitHub citation
-
-**Temirov, A. (2026). Energiya Monitoring Tizimi. GitHub.**
-
-Repository:
-
-```text
+Repository:  
 https://github.com/aaotemirov/Energiya_monitoringi
-```
 
-### BibTeX
+### Zenodo record
+
+**Temirov, A. (2026). _Energiya Monitoring Tizimi_ [Computer software]. Zenodo.**
+
+https://doi.org/10.5281/zenodo.25035063
+
+The Zenodo DOI should be used to identify and cite the archived release. The GitHub repository provides the development and source-code location. Before manuscript submission, ensure that the Zenodo record metadata (author, title, publication year, version, and license) accurately matches the archived software release.
+
+### Suggested BibTeX entry
 
 ```bibtex
 @software{temirov_energiya_monitoringi_2026,
-  author       = {Temirov, Azizbek},
-  title        = {Energiya Monitoring Tizimi},
-  year         = {2026},
-  publisher    = {GitHub},
-  organization = {aaotemirov},
-  url          = {https://github.com/aaotemirov/Energiya_monitoringi},
-  version      = {1.0.0}
+  author    = {Temirov, Azizbek},
+  title     = {Energiya Monitoring Tizimi},
+  year      = {2026},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.25035063},
+  url       = {https://doi.org/10.5281/zenodo.25035063}
 }
 ```
 
-### APA
+## 14. Software Availability and Reproducibility
 
-```text
-Temirov, A. (2026). Energiya Monitoring Tizimi
-(Version 1.0.0) [Computer software]. GitHub.
+The source code is publicly available through the GitHub repository:
+
 https://github.com/aaotemirov/Energiya_monitoringi
-```
 
----
+The archived software release is identified by the following Zenodo DOI:
 
-# 14. DOI orqali ilmiy citation
+https://doi.org/10.5281/zenodo.25035063
 
-Ilmiy maqolalarda repositoryga **DOI orqali citation olish** uchun GitHub repositoryni Zenodo orqali arxivlash tavsiya etiladi.
+For reproducibility, a research report using this platform should identify, where applicable:
 
-Tavsiya etiladigan jarayon:
+- The Python version;
+- The versions of the required software libraries;
+- The machine-learning method and its configuration;
+- The software release or version used;
+- The forecast horizon;
+- The evaluation metrics;
+- The dataset source and version, if a dataset was used; and
+- The relevant Git commit or release identifier.
 
-```text
-GitHub Repository
-       │
-       ▼
-GitHub Release
-       │
-       ▼
-Zenodo
-       │
-       ▼
-DOI
-       │
-       ▼
-Ilmiy maqola / Dissertatsiya
-```
+The software DOI identifies the archived software record; it should not be described as a dataset DOI unless the Zenodo record actually contains the dataset.
 
-DOI yaratilgandan so‘ng ushbu README ichiga DOI badge va DOI orqali citation ma’lumotlarini qo‘shish mumkin.
+## 15. Versioning
 
-### DOI
+Software versions should be managed using Git tags and releases to support reproducibility and traceability.
 
-```text
-DOI: To be assigned by Zenodo
-```
-
-> DOI yaratilmaguncha soxta DOI ko‘rsatmaslik kerak. Zenodo orqali repository arxivlangandan keyin berilgan haqiqiy DOI shu yerga joylashtiriladi.
-
----
-
-# 15. Versioning
-
-Ilmiy tadqiqotlarda natijalarni qayta ishlab chiqish imkoniyatini ta’minlash uchun versiyalarni Git tag/release orqali saqlash tavsiya etiladi.
-
-Masalan:
+An example versioning scheme is:
 
 ```text
 v1.0.0 — Initial research release
@@ -430,81 +393,51 @@ v1.2.0 — Monitoring improvements
 v2.0.0 — Major system update
 ```
 
-Maqolada aynan foydalanilgan versiya ko‘rsatilishi kerak.
+A scientific article should specify the exact software version used in the reported experiments.
 
-Masalan:
+## 16. Suggested Wording for an MDPI Manuscript
 
-```text
-Energiya Monitoring Tizimi, Version 1.0.0
-```
+The following wording may be adapted for the manuscript:
 
----
+> The source code of the energy monitoring and forecasting platform developed in this study is publicly available on GitHub. The corresponding archived software record is available through Zenodo under DOI: [10.5281/zenodo.25035063](https://doi.org/10.5281/zenodo.25035063). The repository provides the implementation and project documentation required to inspect the software structure and reproduce the software setup.
 
-# 16. Reproducibility
+### Suggested Data Availability Statement
 
-Ilmiy natijalarni qayta ishlab chiqish uchun quyidagilarni ko‘rsatish tavsiya etiladi:
+Use this statement only if the DOI record contains the software and the study's supporting data are not being claimed as part of that record:
 
-* Python versiyasi;
-* foydalanilgan kutubxonalar;
-* ML model turi;
-* model versiyasi;
-* prognoz oralig‘i;
-* baholash metrikalari;
-* ma’lumotlar to‘plami versiyasi;
-* Git commit yoki GitHub Release versiyasi.
+> The software code supporting the findings of this study is openly available on GitHub at https://github.com/aaotemirov/Energiya_monitoringi and in the Zenodo archive at https://doi.org/10.5281/zenodo.25035063. The Zenodo record provides the archived software version. [Add a separate statement identifying the source and availability of the datasets used in the study.]
 
-Shu sababli repositoryda tajriba natijalarini ma’lum bir Git versiyasi bilan bog‘lash mumkin.
+If no new dataset was generated or analyzed, replace the bracketed sentence with an accurate statement explaining that circumstance. Do not use the software DOI as evidence that a dataset is publicly available unless the dataset is actually deposited there.
 
----
-
-# 17. Ilmiy maqolada tavsiya etiladigan citation
-
-Maqolada quyidagicha yozish mumkin:
-
-> The source code and implementation of the proposed energy monitoring and forecasting system are publicly available in the GitHub repository maintained by Temirov [1].
-
-Adabiyotlar ro‘yxatida:
-
-```text
-[1] A. Temirov, "Energiya Monitoring Tizimi,"
-GitHub repository, 2026.
-Available: https://github.com/aaotemirov/Energiya_monitoringi
-```
-
-DOI olingandan keyin esa [1] manbada GitHub URL o‘rniga yoki unga qo‘shimcha ravishda **DOI** ko‘rsatiladi.
-
----
-
-# 18. Muallif
+## 17. Author
 
 **Azizbek Temirov**
 
-GitHub:
+GitHub profile:  
 https://github.com/aaotemirov
 
-Repository:
+Project repository:  
 https://github.com/aaotemirov/Energiya_monitoringi
 
----
+## 18. License
 
-# 19. License
+The applicable license should be stated in a separate `LICENSE` file in the repository and should match the license metadata of the archived Zenodo record.
 
-Ushbu repository uchun foydalanish shartlari loyiha muallifi tomonidan belgilanadi.
+A license badge should only be displayed after the corresponding license has actually been selected and included. Do not label the repository as MIT-licensed unless an MIT `LICENSE` file is present and the author has chosen that license.
 
-Agar loyiha ochiq kod sifatida tarqatilsa, tegishli open-source litsenziyani (`MIT`, `Apache-2.0` va boshqalar) alohida `LICENSE` fayli orqali ko‘rsatish tavsiya etiladi.
+## 19. Acknowledgments
 
----
-
-## 20. Acknowledgement
-
-Ushbu loyiha energetik tizimlarni monitoring qilish, ma’lumotlarni qayta ishlash va mashinali o‘qitish asosida prognozlash masalalarini tadqiq qilish maqsadida ishlab chiqilgan.
+This software project was developed to support research on the monitoring of energy systems, the processing of monitoring data, and machine-learning-based forecasting of energy-system parameters.
 
 ---
 
-**Project status:** Research / Academic Project
+**Project status:** Research / Academic Software  
+**Repository:** `aaotemirov/Energiya_monitoringi`  
+**Software version:** `1.0.0` (as stated in the project documentation; verify against the archived release)  
+**Year:** 2026  
+**Zenodo DOI:** https://doi.org/10.5281/zenodo.25035063
+'''
 
-**Repository:** `aaotemirov/Energiya_monitoringi`
-
-**Version:** `1.0.0`
-
-**Year:** `2026`
+path = Path("/mnt/data/Energy_Monitoring_System_MDPI_README.md")
+path.write_text(content, encoding="utf-8")
+print(f"Created: {path}")
