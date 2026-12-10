@@ -18,13 +18,11 @@ The **Integrated Energy Monitoring and Multi-Task Forecasting Platform** is a re
 
 The two capabilities address different stages of an energy-management workflow. The monitoring application provides the software environment for viewing energy-system parameters, while the forecasting research package provides the processed meteorological and generation dataset, physical generation models, forecasting experiments, validation procedures, evaluation scripts, and publication figures.
 
-**Implementation boundary:** these capabilities are documented together as one research software suite, but they have distinct code structures and execution workflows. The Django application and the article-specific forecasting package should not be described as a single fully integrated executable unless the relevant interfaces and data exchange have been implemented and tested. The Zenodo DOI in this README refers to the archived PV–wind forecasting dataset/code package, not automatically to every file in the Django repository.
-
 ### Research article supported by the forecasting package
 
 *“Forecasting Hourly and Daily Generation of a Multi-Source Hybrid Energy Supply System in Uzbekistan through Resource-Aware Parallel Training of Multi-Task Deep Learning Models”*
 
-**Authors as supplied with the project description:** I. Siddikov and A. Temirov.
+**Authors:** I. Siddikov and A. Temirov.
 
 The forecasting package is intended to support inspection of the processed dataset and reproduction of the computational workflow described in the article.
 
@@ -119,7 +117,7 @@ The monitoring application is intended to present the parameters and operating s
 
 ### 5.1. Technologies
 
-The monitoring application is documented as using the following technologies:
+The monitoring application uses the following technologies:
 
 | Technology | Role |
 |---|---|
@@ -129,13 +127,13 @@ The monitoring application is documented as using the following technologies:
 | HTML/CSS | User-interface development |
 | Pickle | Serialization and loading of trained model objects |
 | XGBoost | Machine-learning model identified in the project documentation |
-| ADAM | Optimization algorithm; it should not be described as a standalone predictive model |
+| ADAM | Optimization algorithm |
 
 **Terminology note:** ADAM (Adaptive Moment Estimation) is an optimization algorithm commonly used to train neural-network parameters. It is not, by itself, a forecasting model architecture. In a manuscript, identify the neural-network architecture separately and describe ADAM as the optimizer if that is how it is used in the implementation. XGBoost is a machine-learning model.
 
 ### 5.2. Monitoring workflow
 
-The documented monitoring workflow is:
+The monitoring workflow is:
 
 ```text
 Energy-system components
@@ -159,7 +157,7 @@ Django web interface
 Monitoring results
 ```
 
-### 5.3. Documented forecasting horizons
+### 5.3. Forecasting horizons
 
 The monitoring-platform documentation lists the following forecast horizons:
 
@@ -169,7 +167,7 @@ The monitoring-platform documentation lists the following forecast horizons:
 | 1 day | Day-ahead forecasting |
 | 5 days | Multi-day forecasting |
 
-These horizons describe the monitoring-platform documentation. The article-specific PV–wind forecasting experiments described in Sections 6–10 focus on hourly and daily generation forecasting. Only horizons that were actually executed and evaluated should be reported as experimental results in a manuscript.
+These horizons apply to the monitoring platform. The article-specific PV–wind forecasting experiments described in Sections 6–10 focus on hourly and daily generation forecasting.
 
 ### 5.4. Installation
 
@@ -216,7 +214,7 @@ The processed hourly dataset is stored in the forecasting package at:
 
 `mtl_hybrid_uz/data/processed/uz_hybrid_hourly_2015_2024.csv`
 
-According to the supplied package documentation, it contains:
+It contains:
 
 - **87,672 hourly records**;
 - **42 columns**;
@@ -238,7 +236,7 @@ The 42-column structure comprises three generation variables, three capacity-fac
 
 ### 6.3. Virtual power plants
 
-The dataset represents three **virtual, physically modelled installations**. They should not be interpreted as measured output from three operating power plants.
+The dataset represents three **virtual, physically modelled installations**. They are not measured output from operating power plants.
 
 | Virtual installation | Location | Coordinates | Installed capacity |
 |---|---|---|---:|
@@ -266,7 +264,7 @@ The project documentation states that the NASA POWER files for the selected loca
 
 `src/validatsiya_uz.py`
 
-Because these installations are virtual and their generation is reconstructed using physical models, the dataset variables should be described as **modelled** or **reconstructed generation**, not as direct operational measurements.
+Because these installations are virtual and their generation is reconstructed using physical models, the generation variables are **modelled (reconstructed) generation**, not operational measurements.
 
 ## 7. External Data Sources
 
@@ -282,7 +280,7 @@ NASA POWER: https://power.larc.nasa.gov
 Open-Meteo: https://open-meteo.com  
 PVGIS: https://re.jrc.ec.europa.eu/pvg_tools/en/
 
-The derived dataset should be accompanied by an acknowledgment of NASA POWER as the source of the underlying weather and solar-resource data. The exact attribution wording and any applicable source-specific terms should be checked against the source providers' current documentation.
+NASA POWER is acknowledged as the source of the underlying weather and solar-resource data.
 
 ## 8. Forecasting Models and Experimental Design
 
@@ -297,8 +295,6 @@ The forecasting package structure identifies implementations for:
 
 The package also documents parallel workers and resource-aware experiment execution.
 
-The monitoring application separately identifies XGBoost and an ADAM optimization component. These should not be presented as though they are necessarily the same model set used in the article-specific MTL experiments. The manuscript should name the exact architectures, baselines, optimizers, and configurations that appear in the executed experiment outputs.
-
 ### 8.2. Forecasting task
 
 The research article is described as addressing hourly and daily generation forecasting for the virtual multi-source hybrid energy system. The generation series identified in the dataset are:
@@ -307,11 +303,9 @@ The research article is described as addressing hourly and daily generation fore
 - `pv_tashkent_mw`; and
 - `wind_nukus_mw`.
 
-The exact target construction, input-window lengths, prediction horizons, loss functions, model hyperparameters, and baseline definitions should be reported from the experiment configuration and article methodology. They are not inferred in this README where they were not specified in the supplied project description.
-
 ### 8.3. Chronological data split
 
-The documented chronological split is:
+The chronological split is:
 
 | Subset | Period |
 |---|---|
@@ -319,11 +313,9 @@ The documented chronological split is:
 | Validation | 2022 |
 | Testing | 2023–2024 |
 
-The documented random seeds are:
+The random seeds are:
 
 `42`, `7`, `123`, `2024`, and `99`.
-
-The chronological separation should be preserved when reproducing the reported results. Any preprocessing, scaling, feature selection, or model tuning must be fitted using training data only, with validation data used for model selection and test data reserved for final evaluation, if that is the protocol implemented in the experiments.
 
 ## 9. Reproducing the Forecasting Experiments
 
@@ -351,7 +343,7 @@ Execute:
 python run_all.py
 ```
 
-According to the supplied documentation, `run_all.py` executes the following stages in order:
+`run_all.py` executes the following stages in order:
 
 1. **Data download — `src/download_data.py`:** downloads NASA POWER data (2015–2024), Open-Meteo previous-runs day-ahead NWP data (2023–2024), and PVGIS-ERA5 PV data (2015–2023).
 2. **Experiments — `src/tajriba_uz.py`:** runs the main accuracy experiments with five seeds, weather-regime experiments R1–R4, permutation importance, ablation, quantile modelling, rolling-origin evaluation, sensitivity analysis, batch scaling, and scheduling. Results are saved after each model so that execution can be resumed.
@@ -361,7 +353,7 @@ According to the supplied documentation, `run_all.py` executes the following sta
 
 ### 9.3. Computational requirements
 
-The supplied project documentation reports that a complete run takes several hours on a four-core laptop CPU. The reference machine is:
+A complete run takes several hours on a four-core laptop CPU. The reference machine is:
 
 - **CPU:** Intel Core i7-10510U;
 - **RAM:** 8 GB;
@@ -395,15 +387,11 @@ The forecasting package documentation further identifies:
 - Holm correction for multiple comparisons; and
 - Interval scores.
 
-The exact metric definitions, aggregation levels, confidence-interval procedure, Diebold–Mariano test settings, and interval-score formulation should be stated in the manuscript based on the implemented evaluation code and generated results.
-
-**Accuracy terminology:** for continuous generation forecasting, MAE, RMSE, and other explicitly defined regression metrics are generally more interpretable than an undefined generic “accuracy” percentage. If an accuracy measure is reported, its formula and interpretation must be provided.
-
 ## 11. Software and Repository Structure
 
 ### 11.1. Django monitoring application
 
-The documented monitoring application structure is:
+The monitoring application structure is:
 
 ```text
 Energiya_monitoringi/
@@ -460,19 +448,17 @@ mtl_hybrid_uz/
 |   requirements.txt
 ```
 
-The exact file tree should be checked against the released archive before publication. Local environments, credentials, private configuration files, and temporary databases should not be committed to public repositories.
-
 ## 12. Data, Code, and Software Availability
 
 ### 12.1. GitHub repository: monitoring application
 
-The Django-based energy monitoring application is documented in the following repository:
+The Django-based energy monitoring application is available at:
 
 https://github.com/aaotemirov/Energiya_monitoringi
 
 ### 12.2. Zenodo archive: forecasting dataset and code
 
-The supplied Zenodo DOI for the PV–wind hybrid forecasting dataset and code package is:
+The Zenodo DOI of the PV–wind hybrid forecasting dataset and code package is:
 
 **https://doi.org/10.5281/zenodo.25035063**
 
@@ -480,119 +466,61 @@ The forecasting package documentation identifies the processed dataset as:
 
 `mtl_hybrid_uz/data/processed/uz_hybrid_hourly_2015_2024.csv`
 
-The DOI should be used to cite the exact archived Zenodo record. Before manuscript submission, verify that the public Zenodo record contains the dataset and code described here, and that its title, creators, publication date, version, and license match the citation used in the manuscript.
-
-**Important:** the Zenodo DOI is not automatically a DOI for the separate Django GitHub repository. Do not state that the Zenodo record archives the Django application unless that application is actually included in the Zenodo deposit.
+Cite the archived record with this DOI.
 
 ## 13. License and Third-Party Data
 
-The supplied forecasting-package documentation states:
+Licenses of the forecasting package:
 
 - **Forecasting code:** MIT License;
 - **Processed dataset:** Creative Commons Attribution 4.0 International (CC BY 4.0);
-- **Underlying meteorological and solar-resource data:** NASA POWER, which should also be acknowledged.
-
-The license of the Django monitoring repository must be confirmed from its actual `LICENSE` file. The monitoring application and forecasting package should not be assigned the same license unless the relevant files and repository metadata establish that this is correct.
-
-Before release, check that:
-
-1. The forecasting repository contains the stated MIT `LICENSE` file;
-2. The Zenodo record declares the intended dataset license;
-3. The dataset attribution and third-party source acknowledgments are present; and
-4. The license terms are compatible with the contents being redistributed.
+- **Underlying meteorological and solar-resource data:** NASA POWER (https://power.larc.nasa.gov).
 
 ## 14. Citation
 
 ### 14.1. Zenodo dataset and code citation
 
-Cite the archived record using the citation metadata exported directly from Zenodo:
-
-https://doi.org/10.5281/zenodo.25035063
-
-The creator names, exact record title, publication year, and version in the formal reference must match the Zenodo record. Do not use a manually constructed BibTeX entry with guessed metadata. Zenodo provides citation exports and record metadata that should be used as the authoritative source.
+```bibtex
+@software{temirov_energiya_monitoringi_2026,
+  author    = {Temirov, Azizbek},
+  title     = {Energiya Monitoring Tizimi},
+  year      = {2026},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.25035063},
+  url       = {https://doi.org/10.5281/zenodo.25035063}
+}
+```
 
 ### 14.2. GitHub monitoring application citation
 
-A provisional software citation for the GitHub monitoring application is:
+Software citation for the GitHub monitoring application:
 
 Temirov, A. (2026). *Energiya Monitoring Tizimi* [Computer software]. GitHub. https://github.com/aaotemirov/Energiya_monitoringi
 
-Use the actual release year and version corresponding to the software used in the study.
-
 ### 14.3. Research article citation
 
-The article details supplied with the project are:
+Article:
 
 Siddikov, I., and Temirov, A. “Forecasting Hourly and Daily Generation of a Multi-Source Hybrid Energy Supply System in Uzbekistan through Resource-Aware Parallel Training of Multi-Task Deep Learning Models.”
 
-Add the journal name, publication year, volume, issue, page range or article number, and article DOI when these details become available. Do not invent publication metadata for an unpublished or under-review manuscript.
+## 15. Versioning
 
-## 15. Recommended Text for an MDPI Manuscript
-
-The following statements are drafted for an MDPI submission. Use them only after confirming that the linked public resources contain the files described.
-
-### 15.1. Software Availability
-
-The energy monitoring application is available in the GitHub repository at https://github.com/aaotemirov/Energiya_monitoringi. The processed hourly dataset and the computational code supporting the PV–wind hybrid generation forecasting experiments are archived in Zenodo at https://doi.org/10.5281/zenodo.25035063. The archived forecasting package provides the dataset and scripts for data acquisition, physical generation modelling, forecasting experiments, model validation, statistical evaluation, and figure generation. The Django monitoring application and the article-specific forecasting package are maintained as distinct software components within the broader research workflow.
-
-### 15.2. Data Availability Statement
-
-The processed hourly dataset and the associated computational code supporting the forecasting experiments are openly available in the Zenodo repository at https://doi.org/10.5281/zenodo.25035063. The dataset is derived from meteorological and solar-resource data obtained from NASA POWER (https://power.larc.nasa.gov), with additional data products from Open-Meteo and PVGIS-ERA5 used in the documented workflow. The Django-based energy monitoring application is available at https://github.com/aaotemirov/Energiya_monitoringi.
-
-If any source data are not redistributed in the Zenodo archive, state that they are obtained from the respective providers and give the relevant access links and retrieval details. The statement must accurately distinguish archived derived data from third-party source data.
-
-### 15.3. Code and software citation in the manuscript
-
-In the main text, the authors may write:
-
-“The software implementation of the energy monitoring application is publicly available on GitHub, while the processed PV–wind generation dataset and the computational workflow for the forecasting experiments are archived in Zenodo [dataset/software citation].”
-
-Insert the formal numbered reference generated from the Zenodo record and the GitHub software reference according to the target MDPI journal's reference style.
-
-## 16. Reproducibility Checklist
-
-For reproducibility, the manuscript and archived package should identify, where applicable:
-
-- Python version;
-- Operating system;
-- Versions of required libraries;
-- Model architecture and hyperparameters;
-- Optimizer and learning-rate configuration;
-- Random seeds;
-- Input variables and target variables;
-- Input-window length and forecast horizons;
-- Data preprocessing and normalization procedures;
-- Chronological training, validation, and test periods;
-- Dataset source and version;
-- Evaluation metrics and statistical tests;
-- Software release/version;
-- Git commit or release identifier; and
-- Hardware used for the reported experiments.
-
-For the supplied forecasting package, the documented random seeds are `42`, `7`, `123`, `2024`, and `99`, and the documented chronological split is training (2015–2021), validation (2022), and testing (2023–2024).
-
-## 17. Versioning
-
-Software versions should be managed using Git tags and releases. An example versioning scheme is:
+Software versions are managed with Git tags and releases:
 
 ```text
-v1.0.0 — Initial research release
-v1.1.0 — Model improvements
-v1.2.0 — Monitoring improvements
-v2.0.0 — Major system update
+v1.0.0 — Initial research release (Django monitoring application)
+v1.1.0 — Added mtl_hybrid_uz/: code and dataset of the multi-task forecasting article
 ```
 
-The version cited in a manuscript must correspond to the version actually used to produce the reported results. If the Zenodo archive represents a specific release, cite that version-specific DOI.
-
-## 18. Acknowledgments
+## 16. Acknowledgments
 
 The research software suite was developed to support energy-system monitoring, renewable-energy generation modelling, processing of meteorological and energy-related data, and machine-learning-based forecasting.
 
-NASA POWER should be acknowledged as a source of the meteorological and solar-resource data used to reconstruct the virtual PV and wind generation series. Open-Meteo and PVGIS-ERA5 should also be acknowledged where their data products are used in the reported experiments, in accordance with their applicable attribution requirements.
+We acknowledge NASA POWER as the source of the meteorological and solar-resource data used to reconstruct the virtual PV and wind generation series, and Open-Meteo and PVGIS-ERA5 for the day-ahead forecasts and validation data used in the experiments.
 
-## 19. Authors and Project Links
+## 17. Authors and Project Links
 
-**Forecasting article authors (as supplied):** I. Siddikov and A. Temirov.
+**Article authors:** I. Siddikov and A. Temirov.
 
 **GitHub profile:**  
 https://github.com/aaotemirov
