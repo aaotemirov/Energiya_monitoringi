@@ -1,8 +1,4 @@
-from pathlib import Path
-
-out = Path("/mnt/data/Integrated_Energy_Monitoring_and_Forecasting_MDPI_README.md")
-
-content = r'''# Integrated Energy Monitoring and Multi-Task Forecasting Platform for Hybrid Energy Systems in Uzbekistan
+# Integrated Energy Monitoring and Multi-Task Forecasting Platform for Hybrid Energy Systems in Uzbekistan
 
 **A research software suite for monitoring electrical energy systems, reconstructing renewable-energy generation, and forecasting hourly and daily PV–wind generation using machine-learning methods.**
 
@@ -218,7 +214,7 @@ These commands apply to the Django monitoring application. They do not replace t
 
 The processed hourly dataset is stored in the forecasting package at:
 
-`data/processed/uz_hybrid_hourly_2015_2024.csv`
+`mtl_hybrid_uz/data/processed/uz_hybrid_hourly_2015_2024.csv`
 
 According to the supplied package documentation, it contains:
 
@@ -333,9 +329,10 @@ The chronological separation should be preserved when reproducing the reported r
 
 ### 9.1. Environment setup
 
-The forecasting package can be configured using Conda:
+The forecasting package is in the `mtl_hybrid_uz/` folder. Run all commands below from that folder:
 
 ```bash
+cd mtl_hybrid_uz
 conda env create -f environment.yml
 conda activate mtl-hybrid-uz
 ```
@@ -430,6 +427,7 @@ Energiya_monitoringi/
 |
 +-- static/
 +-- templates/
++-- mtl_hybrid_uz/      forecasting package (see Section 11.2)
 +-- manage.py
 +-- requirements.txt
 +-- .gitignore
@@ -438,27 +436,28 @@ Energiya_monitoringi/
 
 ### 11.2. PV–wind forecasting package
 
-The forecasting package is documented with the following structure:
+The forecasting package is located in the [`mtl_hybrid_uz/`](mtl_hybrid_uz/) folder:
 
 ```text
-data/
-+-- raw/             downloaded input data (created by download_data.py)
-+-- processed/       reconstructed hourly dataset (CSV)
-
-src/
-+-- tizim/           data preparation, physical models, MTL/STL/TCN/
-|                    Transformer models, and parallel workers
-+-- download_data.py
-+-- tajriba_uz.py
-+-- validatsiya_uz.py
-+-- baho_uz.py
-+-- make_figures.py
-
-results/              CSV/PKL experiment outputs
-figures/              article figures (PNG, 300 dpi, and PDF)
-run_all.py
-environment.yml
-requirements.txt
+mtl_hybrid_uz/
+|   data/
+|   +-- raw/             downloaded input data (created by download_data.py)
+|   +-- processed/       reconstructed hourly dataset (CSV)
+|
+|   src/
+|   +-- tizim/           data preparation, physical models, MTL/STL/TCN/
+|   |                    Transformer models, and parallel workers
+|   +-- download_data.py
+|   +-- tajriba_uz.py
+|   +-- validatsiya_uz.py
+|   +-- baho_uz.py
+|   +-- make_figures.py
+|
+|   results/              CSV/PKL experiment outputs
+|   figures/              article figures (PNG, 300 dpi, and PDF)
+|   run_all.py
+|   environment.yml
+|   requirements.txt
 ```
 
 The exact file tree should be checked against the released archive before publication. Local environments, credentials, private configuration files, and temporary databases should not be committed to public repositories.
@@ -479,7 +478,7 @@ The supplied Zenodo DOI for the PV–wind hybrid forecasting dataset and code pa
 
 The forecasting package documentation identifies the processed dataset as:
 
-`data/processed/uz_hybrid_hourly_2015_2024.csv`
+`mtl_hybrid_uz/data/processed/uz_hybrid_hourly_2015_2024.csv`
 
 The DOI should be used to cite the exact archived Zenodo record. Before manuscript submission, verify that the public Zenodo record contains the dataset and code described here, and that its title, creators, publication date, version, and license match the citation used in the manuscript.
 
@@ -612,7 +611,3 @@ https://doi.org/10.5281/zenodo.25035063
 **Dataset:** 87,672 hourly records, 42 columns, 2015–2024 (UTC)  
 **Virtual installations:** Navoi PV (100 MWp), Tashkent PV (50 MWp), Nukus wind (100 MW)  
 **Forecasting package DOI:** https://doi.org/10.5281/zenodo.25035063
-'''
-
-out.write_text(content, encoding="utf-8")
-print(f"Created: {out}")
